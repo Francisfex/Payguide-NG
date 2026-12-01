@@ -1,0 +1,7 @@
+# PAYGUARD NG — Provider & Integration Research Notes
+
+- **Flutterwave (Subscription Billing — System A):** PLANNED (Day 6). Docs: `https://developer.flutterwave.com/docs/overview`, webhooks (`https://developer.flutterwave.com/docs/webhooks`), transaction verification (`https://developer.flutterwave.com/docs/transaction-verification`).
+- **Mono (Account Data API):** PLANNED / SUBJECT TO REVIEW (official docs `https://docs.mono.co/`, pricing `https://mono.co/pricing` and Nigerian pricing support article). Supports data-refresh/sync workflows and webhooks; does not guarantee instant notifications for every bank transfer. Check published trial/plan limits and KYB requirements before live reliance.
+- **Okra:** BLOCKED. Do not rely on Okra until operating status and active API availability are independently confirmed via authoritative sources.
+- **Inbound Bank Email Ingestion:** PLANNED (Day 8). Uses inbound webhook + background processing (never a permanent listener inside a Vercel serverless function). Inspects SPF/DKIM/DMARC metadata where available, deduplicates messages, scores parsing confidence, and restricts unverified/email-only evidence from false `VERIFIED` claims.
+- **Payment Provider Adapters (Flutterwave, Paystack, Monnify):** PLANNED. Verify transactions on their own supported rails/virtual accounts; do not treat them as universal monitors for unrelated bank accounts.

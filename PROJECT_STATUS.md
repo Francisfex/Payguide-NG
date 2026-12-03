@@ -1,6 +1,6 @@
 # PAYGUARD NG — Project Status
 
-- **Current Phase:** Day 8 — Bank Email Ingestion Webhook
+- **Current Phase:** Day 11 — CSV Reconciliation, History & Reports
 - **Last Updated:** 2026-12-03
 
 ## Feature & Module Status
@@ -16,10 +16,10 @@
 | Live Payment Monitor & Ingestion Framework | IMPLEMENTED | `/monitor` UI, deduplication service & `/api/payments/ingest` verified |
 | Flutterwave Subscription Billing (System A) | IMPLEMENTED | Plan checkout, signature-verified webhook & `/billing` UI added |
 | Server-Side Verification Engine (System B) | IMPLEMENTED | Evidence hierarchy (L1–L5) & `/api/payments/verify` verified (`401` unauth) |
-| Bank Email Ingestion Webhook | IN DEVELOPMENT | Building authenticated email alert webhook, parsing & deduplication |
-| Orders & Payment Matching Engine | PLANNED | Day 9 |
-| Receipt Upload, OCR & Fraud Flags | PLANNED | Day 10 (supporting evidence only) |
-| CSV Reconciliation, History & Reports | PLANNED | Day 11 |
+| Bank Email Ingestion Webhook | IMPLEMENTED | Authenticated webhook, header/sender checks & deduplication added |
+| Orders & Payment Matching Engine | IMPLEMENTED | Order-to-transaction matching & `/api/orders/match` verified (`401` unauth) |
+| Receipt Upload, OCR & Fraud Flags | IMPLEMENTED | Level 1 supporting evidence & fraud flags via `/api/receipts/submit` |
+| CSV Reconciliation, History & Reports | IN DEVELOPMENT | Building statement CSV reconciliation, audit history & summary reporting |
 | Security & Adversarial Testing | PLANNED | Days 12–13 |
 | End-to-End Testing & Pilot Prep | PLANNED | Day 13 |
 | Controlled Deployment & 5-Business Pilot | PLANNED | Day 14 (subject to readiness & compliance checks) |

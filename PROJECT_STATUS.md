@@ -1,16 +1,17 @@
 # PAYGUARD NG — Project Status
 
-- **Current Phase:** Day 2 — Supabase Schema, Auth & Row Level Security
-- **Last Updated:** 2026-12-01
+- **Current Phase:** Day 3 — Business Onboarding, Profiles, Receiving Accounts & Staff RBAC
+- **Last Updated:** 2026-12-03
 
 ## Feature & Module Status
 
 | Item | Status | Notes |
 | :--- | :--- | :--- |
-| Termux & Git Workspace (`~/payguard-ng`) | IMPLEMENTED | Initialized on `main` (commit `0b29bfc`) with `.gitignore`, `.env.example`, and docs |
+| Termux & Git Workspace (`~/payguard-ng`) | IMPLEMENTED | Initialized on `main` (`0b29bfc`) with `.gitignore`, `.env.example`, and docs |
 | Project Documentation Suite | IMPLEMENTED | Baseline docs created; updated progressively each phase |
-| Supabase Schema, Auth & RLS | IN DEVELOPMENT | Day 2 SQL migrations and policies in progress |
-| Business Onboarding & Staff Roles | PLANNED | Day 3 |
+| Supabase Schema, Auth & RLS | IMPLEMENTED | Committed in `ea77fca` and verified against Supabase REST (`HTTP 200`) |
+| Next.js + TypeScript + Tailwind Scaffold | IMPLEMENTED | `npm run lint` and `npx tsc --noEmit` passing cleanly |
+| Business Onboarding & Staff Roles | IN DEVELOPMENT | Implementing server onboarding, RBAC permissions, invites & activity logs |
 | Mobile-First UI Shell & Dashboard | PLANNED | Day 4 |
 | Live Payment Monitor & Ingestion Framework | PLANNED | Day 5 |
 | Flutterwave Subscription Billing (System A) | PLANNED | Day 6 |

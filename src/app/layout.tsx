@@ -1,15 +1,28 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-title: "PAYGUARD NG",
-description: "Incoming payment verification, live transaction monitoring, cashier operations, and reconciliation for Nigerian businesses.",
+  title: "PAYGUARD NG — Payment Verification & Reconciliation",
+  description:
+    "Mobile-first Nigerian fintech SaaS for incoming payment verification, live monitoring, cashier operations, and reconciliation.",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-return (
-<html lang="en">
-  <body className="antialiased">{children}</body>
-</html>
-);
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#060b14",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark">
+      <body className="min-h-screen bg-[#060b14] text-slate-100 antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+        {children}
+      </body>
+    </html>
+  );
 }

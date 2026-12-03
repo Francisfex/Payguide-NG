@@ -1,18 +1,18 @@
 # PAYGUARD NG — Project Status
 
-- **Current Phase:** Day 3 — Business Onboarding, Profiles, Receiving Accounts & Staff RBAC
+- **Current Phase:** Day 4 — Mobile-First Application Shell, Navigation, Dashboard & Design System
 - **Last Updated:** 2026-12-03
 
 ## Feature & Module Status
 
 | Item | Status | Notes |
 | :--- | :--- | :--- |
-| Termux & Git Workspace (`~/payguard-ng`) | IMPLEMENTED | Initialized on `main` (`0b29bfc`) with `.gitignore`, `.env.example`, and docs |
+| Termux & Git Workspace (`~/payguard-ng`) | IMPLEMENTED | Synced with `origin/main` (`9bedf6f`) with docs and `.env.example` |
 | Project Documentation Suite | IMPLEMENTED | Baseline docs created; updated progressively each phase |
-| Supabase Schema, Auth & RLS | IMPLEMENTED | Committed in `ea77fca` and verified against Supabase REST (`HTTP 200`) |
-| Next.js + TypeScript + Tailwind Scaffold | IMPLEMENTED | `npm run lint` and `npx tsc --noEmit` passing cleanly |
-| Business Onboarding & Staff Roles | IN DEVELOPMENT | Implementing server onboarding, RBAC permissions, invites & activity logs |
-| Mobile-First UI Shell & Dashboard | PLANNED | Day 4 |
+| Supabase Schema, Auth & RLS | IMPLEMENTED | Committed and verified against Supabase REST (`HTTP 200`) |
+| Next.js + TypeScript + Tailwind Scaffold | IMPLEMENTED | Webpack dev server verified; `/api/businesses` returns `401` unauthenticated |
+| Business Onboarding & Staff Roles | IMPLEMENTED | Business creation, receiving account, RBAC permissions & staff activity logs |
+| Mobile-First UI Shell & Dashboard | IN DEVELOPMENT | Building responsive app shell, bottom/side nav, design tokens & dashboard |
 | Live Payment Monitor & Ingestion Framework | PLANNED | Day 5 |
 | Flutterwave Subscription Billing (System A) | PLANNED | Day 6 |
 | Server-Side Verification Engine (System B) | PLANNED | Day 7 |

@@ -8,11 +8,12 @@ interface NavItem {
   href: string;
   label: string;
   shortLabel: string;
-  badge?: string;
 }
 
 const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", shortLabel: "Home" },
+  { href: "/monitor", label: "Live Monitor", shortLabel: "Monitor" },
+  { href: "/billing", label: "Billing", shortLabel: "Billing" },
   { href: "/onboarding", label: "Business & Staff", shortLabel: "Business" },
 ];
 
@@ -33,7 +34,6 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-[#060b14] text-slate-100 flex flex-col">
-      {/* Top Header */}
       <header className="sticky top-0 z-30 border-b border-slate-800/90 bg-[#060b14]/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <div className="flex items-center gap-2.5 min-w-0">
@@ -46,7 +46,7 @@ export function AppShell({
               </span>
             </Link>
             <span className="hidden sm:inline-block text-slate-700">/</span>
-            <span className="truncate text-xs text-slate-400 max-w-[160px] md:max-w-[260px]">
+            <span className="truncate text-xs text-slate-400 max-w-[130px] md:max-w-[260px]">
               {businessName}
             </span>
           </div>
@@ -62,7 +62,6 @@ export function AppShell({
         </div>
       </header>
 
-      {/* Main Layout with Desktop Sidebar */}
       <div className="mx-auto flex w-full max-w-6xl flex-1">
         <aside className="hidden md:flex md:w-56 md:shrink-0 md:flex-col md:border-r md:border-slate-800/80 md:p-4 md:gap-1.5">
           <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
@@ -81,11 +80,6 @@ export function AppShell({
                 }`}
               >
                 <span>{item.label}</span>
-                {item.badge && (
-                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">
-                    {item.badge}
-                  </span>
-                )}
               </Link>
             );
           })}
@@ -104,12 +98,11 @@ export function AppShell({
         <main className="flex-1 min-w-0 px-4 py-5 pb-24 md:pb-8">{children}</main>
       </div>
 
-      {/* Mobile Bottom Navigation Bar */}
       <nav
         aria-label="Mobile navigation"
         className="fixed bottom-0 inset-x-0 z-30 border-t border-slate-800 bg-[#060b14]/95 backdrop-blur md:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-2 h-16">
+        <div className="mx-auto grid max-w-md grid-cols-4 h-16">
           {NAV_ITEMS.map((item) => {
             const active = pathname === item.href;
             return (

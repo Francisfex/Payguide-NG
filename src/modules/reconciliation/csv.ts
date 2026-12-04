@@ -52,11 +52,7 @@ return {
 
 const { businessId, statementLabel, rows } = parsed.data;
 const membership = await getActiveMembership(adminDb, businessId, actorId);
-const canReconcile =
-membership &&
-(hasPermission(membership.role, "reconcile_statement") ||
-  hasPermission(membership.role, "match_transaction") ||
-  hasPermission(membership.role, "view_reports"));
+const canReconcile = Boolean(membership && hasPermission(membership.role, "match_transaction"));
 
 if (!canReconcile) {
 return {

@@ -48,11 +48,7 @@ return {
 
 const input = parsed.data;
 const membership = await getActiveMembership(adminDb, input.businessId, actorId);
-const canInterrogate =
-membership &&
-(hasPermission(membership.role, "match_transaction") ||
-  hasPermission(membership.role, "view_reports") ||
-  hasPermission(membership.role, "reconcile_statement"));
+const canInterrogate = Boolean(membership && hasPermission(membership.role, "match_transaction"));
 
 if (!canInterrogate) {
 return {

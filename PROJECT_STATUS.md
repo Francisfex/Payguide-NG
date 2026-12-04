@@ -1,6 +1,6 @@
 # PAYGUARD NG — Project Status
 
-- **Current Phase:** Day 11 — CSV Reconciliation, History & Reports
+- **Current Phase:** Days 12–13 — Security Hardening & End-to-End Pilot Prep
 - **Last Updated:** 2026-12-03
 
 ## Feature & Module Status
@@ -19,9 +19,9 @@
 | Bank Email Ingestion Webhook | IMPLEMENTED | Authenticated webhook, header/sender checks & deduplication added |
 | Orders & Payment Matching Engine | IMPLEMENTED | Order-to-transaction matching & `/api/orders/match` verified (`401` unauth) |
 | Receipt Upload, OCR & Fraud Flags | IMPLEMENTED | Level 1 supporting evidence & fraud flags via `/api/receipts/submit` |
-| CSV Reconciliation, History & Reports | IN DEVELOPMENT | Building statement CSV reconciliation, audit history & summary reporting |
-| Security & Adversarial Testing | PLANNED | Days 12–13 |
-| End-to-End Testing & Pilot Prep | PLANNED | Day 13 |
+| CSV Reconciliation, History & Reports | IMPLEMENTED | Batch statement CSV reconciliation & summary report via `/api/reconciliation/csv` |
+| Security & Adversarial Testing | IN DEVELOPMENT | Verifying fail-closed auth, tenant/role boundaries & readiness checks |
+| End-to-End Testing & Pilot Prep | IN DEVELOPMENT | Preparing Customer -> Cashier -> CEO scenario & Day 14 pilot checklist |
 | Controlled Deployment & 5-Business Pilot | PLANNED | Day 14 (subject to readiness & compliance checks) |
 | Android SMS/Notification Companion App | BLOCKED | Deferred past initial 14-day web MVP |
 | Okra Integration | BLOCKED | Do not rely on Okra until operating status/API availability are confirmed |

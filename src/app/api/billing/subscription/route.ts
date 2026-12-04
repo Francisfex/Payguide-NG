@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createServiceSupabaseClient, createUserSupabaseClient } from "@/lib/supabase/server";
 import { getActiveMembership } from "@/modules/tenancy/onboarding";
+import { getFlutterwaveCheckoutUrl } from "@/modules/billing/plans";
 
 function extractBearerToken(req: NextRequest): string | null {
 const authHeader = req.headers.get("authorization");
@@ -51,7 +52,11 @@ adminDb
   .limit(20),
 ]);
 
-const checkoutBaseUrl = process.env.FLUTTERWAVE_CHECKOUT_URL?.trim() || null;
+const planLinks = {
+STARTER: getFlutterwaveCheckoutUrl("STARTER"),
+BUSINESS: getFlutterwaveCheckoutUrl("BUSINESS"),
+PROFESSIONAL: getFlutterwaveCheckoutUrl("PROFESSIONAL"),
+};
 
 return NextResponse.json(
 {
@@ -60,8 +65,7 @@ return NextResponse.json(
   subscription: subscription ?? { plan_code: "FREE", status: "active" },
   plans: plans ?? [],
   billingHistory: billingHistory ?? [],
-  flutterwaveCheckoutConfigured: Boolean(checkoutBaseUrl),
-  checkoutBaseUrl,
+  planLinks,
 },
 { status: 200 }
 );

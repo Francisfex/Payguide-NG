@@ -5,7 +5,6 @@ import { useState, type FormEvent } from "react";
 
 export default function OnboardingPage() {
   const [name, setName] = useState("");
-  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [category, setCategory] = useState("Supermarket / Retail");
   const [receivingBankName, setReceivingBankName] = useState("");
   const [receivingAccountNumber, setReceivingAccountNumber] = useState("");
@@ -20,7 +19,7 @@ export default function OnboardingPage() {
 
     try {
       const token = await getActiveAccessToken();
-      if (!token) { setErrorMsg("Please sign in at /login first."); return; }
+      if (!token) { setStatusMessage("Please sign in at /login first."); return; }
       const res = await fetch("/api/businesses", {
         method: "POST",
         headers: {
